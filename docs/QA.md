@@ -1,0 +1,9 @@
+# Abnahme v0.1
+
+Saubere Installation mit npm ci, ESLint, TypeScript und Vite-Produktionsbuild erfolgreich. Entwicklungsserver über Loopback mit HTTP 200 geprüft. Fünf Playwright-Tests bestanden in System-Chromium. Die Produktionstests liefen unter dem Unterpfad /luogo-del-cuore/.
+
+Vier Layoutprüfungen deckten 320, 390, 768 und 1440 Pixel ab. Geprüft wurden Seitenbreite, mobile Menübedienung, Philosophie-Anker, Kontakt-CTA, FAQ, geladene Bilder mit Alternativtext sowie direkter Aufruf und Rücknavigation beider rechtlichen Entwürfe. Die Ganzseitenaufnahmen wurden visuell auf Bildausschnitte, Textfluss und Abschnittswechsel kontrolliert. Kopien liegen in docs/abnahme/.
+
+Der fünfte Test prüfte fehlenden Namen, ungültige E-Mail-Adresse, lokale Vorschau, Inhalt der Zwischenablage, Inhalt der heruntergeladenen Textdatei und Zurücksetzen der Vorschau bei einer Bearbeitung. Während der Formularinteraktion wurden ausschließlich lokale statische Bild- und Icon-Abrufe zugelassen. Kein Versand beobachtet.
+
+Die Browserabnahme umfasst Chromium. Eine vollständige WCAG-Prüfung sowie Safari- und Firefox-Tests stehen aus. Der Status der Remote-Prüfungen ist im Actions-Tab des Repositorys einsehbar.
