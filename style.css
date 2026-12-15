@@ -477,3 +477,5 @@ footer nav {
     max-width: 12ch;
   }
 }
+
+.preview-notice{background:var(--sand);color:var(--brand);text-align:center;padding:8px 5vw;font-size:.8rem;line-height:1.45;}

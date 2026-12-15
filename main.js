@@ -1,14 +1,21 @@
-import { site } from "./config";
+// Kein automatischer Versand; direkte E-Mail über das eigene E-Mail-Programm.
+const site = {
+  contactMode: "local-draft",
+  contactEmail: "ciao@luogodelcuore.com",
+  productionUrl: "https://luogodelcuore.com/",
+}         ;
 
-function element<T extends HTMLElement>(selector: string): T {
-  const match = document.querySelector<T>(selector);
+
+
+function element                       (selector        )    {
+  const match = document.querySelector   (selector);
   if (!match) throw new Error("Element fehlt: " + selector);
   return match;
 }
 
-const menu = element<HTMLButtonElement>(".menubtn");
+const menu = element                   (".menubtn");
 const nav = element("#nav");
-function toggleMenu(open: boolean) {
+function toggleMenu(open         ) {
   nav.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
 }
@@ -23,7 +30,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const form = element<HTMLFormElement>("#request");
+const form = element                 ("#request");
 const result = element("#result");
 const status = element("#status");
 const output = element("#output");
@@ -36,7 +43,7 @@ const fields = [
   ["message", "Nachricht"],
 ].map(([id, label]) => ({
   label,
-  field: element<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+  field: element                                                            (
     "#" + id,
   ),
 }));
@@ -57,7 +64,7 @@ function validate() {
   }
 }
 form.noValidate = true;
-element<HTMLButtonElement>("#generate").disabled =
+element                   ("#generate").disabled =
   site.contactMode !== "local-draft";
 form.addEventListener("input", () => {
   result.hidden = true;
