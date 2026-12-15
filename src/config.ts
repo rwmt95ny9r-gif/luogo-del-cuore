@@ -1,5 +1,6 @@
-// Erst nach Freigabe um einen bestätigten Versandweg erweitern.
+// Kein automatischer Versand; direkte E-Mail über das eigene E-Mail-Programm.
 export const site = {
   contactMode: "local-draft",
-  productionUrl: null,
+  contactEmail: "ciao@luogodelcuore.com",
+  productionUrl: "https://luogodelcuore.com/",
 } as const;

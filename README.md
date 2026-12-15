@@ -1,7 +1,7 @@
-# luogo-del-cuore
+# luogo-del-cuore · v0.2
 Places with Heart. Homes with Soul.
 
-Website-Entwurf für Emotional Interior Consulting. Die Startseite führt Gastgeber von der Philosophie über drei Leistungsstufen und illustrative Interior-Welten zur lokalen Anfragevorschau. Impressum und Datenschutz sind direkt erreichbare interne Entwürfe.
+Website-Entwurf für Emotional Interior Consulting. Die Startseite führt Gastgeber von der Philosophie über drei Leistungsstufen und illustrative Interior-Welten zur direkten E-Mail-Kontaktaufnahme und lokalen Anfragevorschau. Impressum und Datenschutz sind direkt erreichbare interne Entwürfe.
 
 ## Lokal starten
 
@@ -21,9 +21,9 @@ npm run preview
 
 ## Aufbau und Weiterentwicklung
 
-Vite baut drei statische HTML-Einstiegspunkte mit relativen Assetpfaden. HTML hält alle redaktionellen Inhalte auch ohne JavaScript lesbar. Für Menü und Formular genügt ein kleines TypeScript-Modul ohne UI-Framework. Designvariablen stehen in src/style.css, lokal optimierte Bilder in public/images. Die Konfiguration in src/config.ts hält Kontaktmodus und künftige Produktions-URL getrennt vom Inhalt.
+Vite baut drei statische HTML-Einstiegspunkte mit relativen Assetpfaden. HTML hält alle redaktionellen Inhalte auch ohne JavaScript lesbar. Für Menü und Formular genügt ein kleines TypeScript-Modul ohne UI-Framework. Designvariablen stehen in src/style.css, lokal optimierte Bilder in public/images. Die Konfiguration in src/config.ts dokumentiert Kontaktmodus, bestätigte E-Mail-Adresse und Produktions-URL. Die sichtbaren E-Mail-Links funktionieren auch ohne JavaScript.
 
-Der Anfrageentwurf bleibt im Arbeitsspeicher. Zwischenablage und Textdownload entstehen auf ausdrückliche Aktion. Für echten Versand zunächst Empfänger, Rechtsgrundlage und Löschfristen bestätigen. Anschließend den lokalen Submit-Handler um einen separat geprüften Server-Endpunkt mit serverseitiger Validierung ergänzen, Fehler- und Bestätigungszustände testen und erst dann Formularhinweis und Kontaktmodus ändern. Zugangsdaten gehören ausschließlich auf den Server.
+Der Anfrageentwurf bleibt im Arbeitsspeicher. Zwischenablage und Textdownload entstehen auf ausdrückliche Aktion. Direkte E-Mail: ciao@luogodelcuore.com; der Mailto-Link öffnet das eigene E-Mail-Programm, sendet nicht automatisch und überträgt keine Formulardaten. Für automatischen Versand zunächst Empfänger, Rechtsgrundlage und Löschfristen bestätigen. Anschließend den lokalen Submit-Handler um einen separat geprüften Server-Endpunkt mit serverseitiger Validierung ergänzen, Fehler- und Bestätigungszustände testen und erst dann Formularhinweis und Kontaktmodus ändern. Zugangsdaten gehören ausschließlich auf den Server.
 
 ## Qualitätssicherung
 
@@ -38,6 +38,6 @@ Bei vorhandenem System-Chromium alternativ CHROMIUM_PATH setzen. Der Test starte
 
 ## GitHub Pages
 
-Die Website ist für den Projektpfad /luogo-del-cuore/ vorbereitet. Der CI-Workflow prüft Pushes und Pull Requests. Der separate Pages-Workflow kann nach rechtlicher und redaktioneller Freigabe auf main manuell gestartet werden. Er prüft und baut die Website erneut und veröffentlicht nur dist/. In Settings → Pages muss GitHub Actions als Quelle ausgewählt sein.
+Die Website ist für den Projektpfad /luogo-del-cuore/ vorbereitet; als finale Produktions-URL ist https://luogodelcuore.com/ vorgesehen. Die Domain ist noch nicht über diesen Commit mit Pages verbunden. DNS- und Mail-Einstellungen bleiben unverändert. Der CI-Workflow prüft Pushes und Pull Requests. Der separate Pages-Workflow kann nach rechtlicher und redaktioneller Freigabe auf main manuell gestartet werden. Er prüft und baut die Website erneut und veröffentlicht nur dist/. In Settings → Pages muss GitHub Actions als Quelle ausgewählt sein.
 
 Impressum und Datenschutz sind Entwürfe. Der Veröffentlichungsstatus und die ausstehenden Entscheidungen stehen in docs/RELEASE_CHECKLIST.md.
