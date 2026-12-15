@@ -302,6 +302,24 @@ details p {
 .contact {
   background: #eee8df;
 }
+.contact-greeting {
+  font: italic 1.25rem/1.45 var(--serif);
+  color: var(--brand);
+  margin-top: 1.75rem;
+}
+.contact-mail,
+.footer-mail {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+.contact-mail {
+  font-weight: 600;
+}
+footer .footer-mail {
+  font: 0.88rem/1.6 Arial, sans-serif;
+}
 .draft {
   border-left: 2px solid var(--warm);
   padding-left: 16px;

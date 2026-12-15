@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { site } from "../src/config";
 
 for (const width of [320, 390, 768, 1440]) {
   test("Layout und Navigation bei " + width, async ({ page }, info) => {
@@ -30,11 +31,26 @@ for (const width of [320, 390, 768, 1440]) {
     });
     await page.locator(".hero .button").click();
     await expect(page).toHaveURL(/#kontakt$/);
+    await expect(page.locator("#kontakt .contact-mail")).toHaveAttribute(
+      "href", "mailto:" + site.contactEmail,
+    );
+    await expect(page.locator("footer .footer-mail")).toHaveAttribute(
+      "href", "mailto:" + site.contactEmail,
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const slug of ["impressum", "datenschutz"]) {
       await page.goto("./" + slug + ".html");
       await expect(
         page.getByText("Interner Entwurf", { exact: true }),
       ).toBeVisible();
+      if (slug === "impressum") {
+        await expect(page.getByRole("link", { name: site.contactEmail })).toHaveAttribute(
+          "href", "mailto:" + site.contactEmail,
+        );
+      }
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href", site.productionUrl + slug + ".html",
+      );
       await page.getByText("Zur Startseite").click();
     }
   });
@@ -80,4 +96,12 @@ test("Anfrage bleibt lokal und lässt sich kopieren und speichern", async ({
   await page.locator("#message").fill("Neue Idee");
   await expect(page.locator("#result")).toBeHidden();
   expect(requests).toEqual([]);
+});
+
+test("Produktionsmetadaten und Entwurfsstatus", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site.productionUrl);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", site.productionUrl);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", site.productionUrl + "images/interior-0.webp");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
 });
