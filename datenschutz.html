@@ -9,14 +9,30 @@
     <link rel="icon" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body>
+  <body id="anfang">
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
     <header>
-      <a class="brand" href="./"
-        ><img src="./favicon.svg" width="34" height="42" alt="" />Luogo del
+      <a href="./" class="brand"
+        ><img src="./favicon.svg" alt="" width="34" height="42" />Luogo del
         cuore</a
+      ><button
+        type="button"
+        class="menubtn"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        Menü ☰
+      </button>
+      <nav id="nav" aria-label="Hauptnavigation">
+        <a href="./#philosophie">Philosophie</a
+        ><a href="./#leistungen">Leistungen</a
+        ><a href="./#inspiration">Inspiration</a><a href="./#kontakt">Kontakt</a>
+      </nav>
+      <a class="outline headercta" href="./#kontakt"
+        >Erstgespräch anfragen <span>↗</span></a
       >
     </header>
-    <main class="legal">
+    <main class="legal" id="inhalt">
       <p class="label ruled">Interner Entwurf</p>
       <h1>Datenschutz</h1>
       <p>
@@ -43,5 +59,19 @@
       </p>
       <p><a class="under" href="./">Zur Startseite</a></p>
     </main>
+    <footer>
+      <div>
+        <a href="./" class="brand">Luogo del cuore</a>
+        <p lang="en">Places with Heart. Homes with Soul.</p>
+        <p><a class="footer-mail" href="mailto:ciao@luogodelcuore.com">ciao@luogodelcuore.com</a></p>
+      </div>
+      <nav aria-label="Fußnavigation">
+        <a href="./#leistungen">Leistungen</a><a href="./#kontakt">Kontakt</a
+        ><a href="./impressum.html">Impressum</a
+        ><a href="./datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben" title="Nach oben" hidden><span aria-hidden="true">↑</span></button>
+    <script type="module" src="./src/navigation.ts"></script>
   </body>
 </html>

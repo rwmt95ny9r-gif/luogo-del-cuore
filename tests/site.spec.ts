@@ -13,6 +13,8 @@ for (const width of [320, 390, 768, 1440]) {
     if (width < 700) await page.getByRole("button", { name: "Menü" }).click();
     await page.locator("#nav").getByText("Philosophie").click();
     await expect(page).toHaveURL(/#philosophie$/);
+    await expect.poll(() => page.locator("header").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
+    expect(await page.locator("#philosophie").evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(await page.locator("header").evaluate(el => el.getBoundingClientRect().bottom - 1));
     for (const image of await page.locator("figure img").all()) {
       await image.scrollIntoViewIfNeeded();
       await expect
@@ -44,7 +46,7 @@ for (const width of [320, 390, 768, 1440]) {
         page.getByText("Interner Entwurf", { exact: true }),
       ).toBeVisible();
       if (slug === "impressum") {
-        await expect(page.getByRole("link", { name: site.contactEmail })).toHaveAttribute(
+        await expect(page.locator("main").getByRole("link", { name: site.contactEmail })).toHaveAttribute(
           "href", "mailto:" + site.contactEmail,
         );
       }
@@ -103,5 +105,41 @@ test("Produktionsmetadaten und Entwurfsstatus", async ({ page }) => {
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site.productionUrl);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", site.productionUrl);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", site.productionUrl + "images/interior-0.webp");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
+});
+
+for (const slug of ["", "impressum.html", "datenschutz.html"]) {
+  test("Fixierte Navigation und Nach-oben-Pfeil: " + (slug || "Startseite"), async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 440 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./" + slug);
+    const header = page.locator("header");
+    const arrow = page.getByRole("button", { name: "Nach oben", exact: true });
+    const menu = page.getByRole("button", { name: "Menü" });
+    await expect(arrow).toBeHidden();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(arrow).toBeVisible();
+    await expect.poll(() => header.evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
+    await expect(header.locator(".brand")).toBeVisible();
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#nav")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await arrow.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(arrow).toBeHidden();
+    if (slug) {
+      await menu.click();
+      await page.locator("#nav").getByText("Philosophie").click();
+      await expect(page).toHaveURL(/#philosophie$/);
+    }
+  });
+}
+test("Musterimpressum enthält markierte Platzhalter", async ({ page }) => {
+  await page.goto("./impressum.html");
+  await expect(page.getByText("Musterimpressum · Platzhalter")).toBeVisible();
+  await expect(page.getByText("[Name / Firma und Rechtsform]", { exact: false })).toBeVisible();
+  await expect(page.getByText("[Straße und Hausnummer]", { exact: false })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
 });
