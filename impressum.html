@@ -9,30 +9,57 @@
     <link rel="icon" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body>
+  <body id="anfang">
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
     <header>
-      <a class="brand" href="./"
-        ><img src="./favicon.svg" width="34" height="42" alt="" />Luogo del
+      <a href="./" class="brand"
+        ><img src="./favicon.svg" alt="" width="34" height="42" />Luogo del
         cuore</a
+      ><button
+        type="button"
+        class="menubtn"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        Menü ☰
+      </button>
+      <nav id="nav" aria-label="Hauptnavigation">
+        <a href="./#philosophie">Philosophie</a
+        ><a href="./#leistungen">Leistungen</a
+        ><a href="./#inspiration">Inspiration</a><a href="./#kontakt">Kontakt</a>
+      </nav>
+      <a class="outline headercta" href="./#kontakt"
+        >Erstgespräch anfragen <span>↗</span></a
       >
     </header>
-    <main class="legal">
+    <main class="legal" id="inhalt">
       <p class="label ruled">Interner Entwurf</p>
       <h1>Impressum</h1>
-      <p>
-        Die Anbieterangaben für Luogo del cuore sind noch zu vervollständigen.
-        Dieser interne Entwurf dient der Abstimmung vor dem öffentlichen Start.
-      </p>
-      <h2>Offene Anbieterangaben</h2>
-      <p>
-        Zu bestätigen sind die verantwortliche Person oder Gesellschaft, die
-        ladungsfähige Anschrift. Rechtsform,
-        Vertretung, Register- und Steuerangaben sind auf ihre Anwendbarkeit zu
-        prüfen.
-      </p>
+      <p class="draft"><strong>Musterimpressum · Platzhalter</strong><br />Diese Angaben dienen ausschließlich der Funktions- und Gestaltungsprüfung. Sie sind fiktiv bzw. noch zu bestätigen und nicht als endgültige Anbieterangaben freigegeben.</p>
+      <h2>Anbieter</h2>
+      <p>Luogo del cuore<br />[Name / Firma und Rechtsform]<br />[Straße und Hausnummer]<br />[Postleitzahl und Ort]<br />[Land]</p>
+      <h2>Vertretung</h2>
+      <p>[Vertretungsberechtigte Person, falls zutreffend]</p>
       <h2>Kontakt</h2>
       <p><a class="contact-mail" href="mailto:ciao@luogodelcuore.com">ciao@luogodelcuore.com</a></p>
+      <p>Telefon: [Telefonnummer, falls erforderlich]</p>
+      <h2>Weitere Angaben (falls zutreffend)</h2>
+      <p>Register: [Registergericht und Registernummer]<br />Umsatzsteuer-ID: [USt-IdNr.]<br />Aufsichtsbehörde: [zuständige Stelle]</p>
       <p><a class="under" href="./">Zur Startseite</a></p>
     </main>
+    <footer>
+      <div>
+        <a href="./" class="brand">Luogo del cuore</a>
+        <p lang="en">Places with Heart. Homes with Soul.</p>
+        <p><a class="footer-mail" href="mailto:ciao@luogodelcuore.com">ciao@luogodelcuore.com</a></p>
+      </div>
+      <nav aria-label="Fußnavigation">
+        <a href="./#leistungen">Leistungen</a><a href="./#kontakt">Kontakt</a
+        ><a href="./impressum.html">Impressum</a
+        ><a href="./datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben" title="Nach oben" hidden><span aria-hidden="true">↑</span></button>
+    <script type="module" src="./src/navigation.ts"></script>
   </body>
 </html>

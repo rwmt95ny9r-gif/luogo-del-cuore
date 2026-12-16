@@ -11,3 +11,7 @@ Die Browserabnahme umfasst Chromium. Eine vollständige WCAG-Prüfung sowie Safa
 ## Prüfauftrag v0.2
 
 Erweiterte Browser-Tests prüfen die E-Mail-Links in Kontakt, Fußbereich und Impressum bei vier Breiten, kanonische URLs, Social-Metadaten und den unveränderten Indexierungsschutz. Die ursprüngliche lokale Formularprüfung bleibt erhalten. Der tatsächliche Status ist im CI-Lauf zur jeweiligen Commit-SHA zu kontrollieren; die Zustellung einer E-Mail ist nicht Gegenstand der Browserprüfung.
+
+## Prüfauftrag v0.3
+
+Zusätzliche Browser-Tests prüfen die fixierte Kopfzeile, Menübedienung und den Nach-oben-Pfeil auf Startseite, Impressum und Datenschutz (schmales Viewport; reduzierte Bewegung), den Abstand der Sprungmarken zur Kopfzeile und klar gekennzeichnete Impressumsplatzhalter. Der CI-Status ist im jeweiligen Pull Request zu prüfen. Vorschau-Branch v0.2 bleibt unverändert.

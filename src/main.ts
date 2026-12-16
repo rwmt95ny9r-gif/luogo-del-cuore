@@ -1,27 +1,11 @@
 import { site } from "./config";
+import "./navigation";
 
 function element<T extends HTMLElement>(selector: string): T {
   const match = document.querySelector<T>(selector);
   if (!match) throw new Error("Element fehlt: " + selector);
   return match;
 }
-
-const menu = element<HTMLButtonElement>(".menubtn");
-const nav = element("#nav");
-function toggleMenu(open: boolean) {
-  nav.classList.toggle("open", open);
-  menu.setAttribute("aria-expanded", String(open));
-}
-menu.addEventListener("click", () =>
-  toggleMenu(menu.getAttribute("aria-expanded") === "false"),
-);
-nav.addEventListener("click", () => toggleMenu(false));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && nav.classList.contains("open")) {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
 
 const form = element<HTMLFormElement>("#request");
 const result = element("#result");
