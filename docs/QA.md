@@ -15,3 +15,7 @@ Erweiterte Browser-Tests prüfen die E-Mail-Links in Kontakt, Fußbereich und Im
 ## Prüfauftrag v0.3
 
 Zusätzliche Browser-Tests prüfen die fixierte Kopfzeile, Menübedienung und den Nach-oben-Pfeil auf Startseite, Impressum und Datenschutz (schmales Viewport; reduzierte Bewegung), den Abstand der Sprungmarken zur Kopfzeile und klar gekennzeichnete Impressumsplatzhalter. Der CI-Status ist im jeweiligen Pull Request zu prüfen. Vorschau-Branch v0.2 bleibt unverändert.
+
+## Prüfauftrag v0.4
+
+Direkter und menügeführter Aufruf der Menschen-Seite, responsive Breiten 320/390/768/1440, Bildladen, Platzhalter und CTA zurück zur Startseite. Die seitenübergreifende Sticky-Navigation und der Nach-oben-Pfeil werden auch auf der neuen Seite geprüft. Der öffentliche Vorschau-Branch 0.2 bleibt eingefroren.

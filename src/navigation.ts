@@ -18,7 +18,7 @@ if (menu && nav) {
       menu.focus();
     }
   });
-  const desktop = window.matchMedia("(min-width: 701px)");
+  const desktop = window.matchMedia("(min-width: 1001px)");
   desktop.addEventListener("change", () => toggleMenu(false));
 }
 

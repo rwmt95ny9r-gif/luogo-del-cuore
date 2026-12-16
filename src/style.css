@@ -521,3 +521,88 @@ footer nav {
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: none; }
 }
+
+/* Editorial people page */
+.people-intro {
+  max-width: 1100px;
+}
+.people-intro h1 {
+  font-size: clamp(52px, 6.5vw, 100px);
+}
+.people-intro > p:not(.label) {
+  max-width: 64ch;
+}
+.people-note {
+  margin-top: 26px;
+}
+.people-profiles {
+  background: #eee8df;
+  display: grid;
+  gap: clamp(52px, 7vw, 112px);
+}
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 7vw, 110px);
+}
+.person-reverse .person-photo {
+  order: 2;
+}
+.person-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.person-photo figcaption {
+  font-size: .75rem;
+  color: var(--muted);
+  padding-top: 8px;
+}
+.person-copy h2 {
+  font-size: clamp(38px, 4.4vw, 70px);
+}
+.person-name {
+  font: 26px/1.2 var(--serif);
+  color: var(--brand);
+  margin-bottom: 20px;
+}
+.profile-details {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.profile-details p {
+  margin: 0;
+}
+.people-close {
+  max-width: 1050px;
+}
+.people-close p:not(.label) { max-width: 66ch; }
+.people-close .button { margin-top: 26px; }
+header nav [aria-current="page"] {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+@media (max-width: 1200px) {
+  .headercta { display: none; }
+}
+@media (max-width: 1000px) {
+  header { padding: 14px 5vw; }
+  .brand img { height: 34px; width: 28px; }
+  .menubtn { display: block; background: transparent; border: 1px solid var(--line); padding: 7px 12px; }
+  header nav { display: none; position: absolute; z-index: 2; top: 100%; inset-inline: 0; padding: 16px 5vw; background: var(--paper); border-bottom: 1px solid var(--line); flex-wrap: wrap; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+  header nav.open { display: flex; }
+}
+@media (max-width: 700px) {
+  .person { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .person-reverse .person-photo { order: 0; }
+  .person-photo img { aspect-ratio: 5 / 4; }
+  .people-intro h1 { font-size: clamp(43px, 11vw, 63px); }
+}
