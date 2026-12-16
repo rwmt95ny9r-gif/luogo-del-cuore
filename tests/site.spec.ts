@@ -10,7 +10,7 @@ for (const width of [320, 390, 768, 1440]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
-    if (width < 700) await page.getByRole("button", { name: "Menü" }).click();
+    if (width <= 1000) await page.getByRole("button", { name: "Menü" }).click();
     await page.locator("#nav").getByText("Philosophie").click();
     await expect(page).toHaveURL(/#philosophie$/);
     await expect.poll(() => page.locator("header").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
@@ -108,7 +108,7 @@ test("Produktionsmetadaten und Entwurfsstatus", async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
 });
 
-for (const slug of ["", "impressum.html", "datenschutz.html"]) {
+for (const slug of ["", "impressum.html", "datenschutz.html", "menschen.html"]) {
   test("Fixierte Navigation und Nach-oben-Pfeil: " + (slug || "Startseite"), async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 440 });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -143,3 +143,27 @@ test("Musterimpressum enthält markierte Platzhalter", async ({ page }) => {
   await expect(page.getByText("[Straße und Hausnummer]", { exact: false })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
 });
+
+for (const width of [320, 390, 768, 1440]) {
+  test("Menschen-Seite ist erreichbar und responsiv: " + width, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("./");
+    if (width <= 1000) await page.getByRole("button", { name: "Menü" }).click();
+    await page.locator("#nav").getByRole("link", { name: "Menschen", exact: true }).click();
+    await expect(page).toHaveURL(/menschen\.html$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("#nav a[aria-current=page]")).toHaveText("Menschen");
+    await expect(page.locator(".person")).toHaveCount(2);
+    await expect(page.getByText("[Name folgt]", { exact: true })).toHaveCount(2);
+    for (const image of await page.locator(".person-photo img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: info.outputPath("menschen.png"), fullPage: true});
+    await page.locator("main").getByRole("link", { name: /Ciao sagen/ }).click();
+    await expect(page).toHaveURL(/#kontakt$/);
+  });
+}

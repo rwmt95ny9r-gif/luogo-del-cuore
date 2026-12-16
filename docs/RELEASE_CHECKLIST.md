@@ -12,3 +12,4 @@
 - [ ] Tastatur-, Screenreader-, Kontrast- und Geräteprüfung auf der finalen Version durchführen.
 - [ ] Vor jedem Release den Commit auf main und seine CI-Prüfungen verifizieren.
 - [ ] Hosting-Sichtbarkeit und endgültige Veröffentlichung separat freigeben. Erst dann Indexierung umstellen.
+- [ ] Beteiligte Personen, persönliche Texte, Bildrechte und Einwilligung zur Veröffentlichung der Porträts und Namen vor Nutzung bestätigen.
